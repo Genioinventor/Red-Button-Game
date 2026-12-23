@@ -1,0 +1,50 @@
+name: Aplicar acentos de cobre
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dcx-copper.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Append copper details to theme
+        run: |
+          cat >> devcenterx-theme.css <<'DCX_COPPER'
+
+          /* Copper details: chrome rules, badges and achievement cards. Red stays the main action color. */
+          :root {
+            --dcx-copper-ink: var(--dcx-copper-deep);
+            --dcx-copper-line: color-mix(in srgb, var(--dcx-copper-deep) 58%, transparent);
+            --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper-deep) 10%, transparent);
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --dcx-copper-ink: var(--dcx-copper);
+              --dcx-copper-line: color-mix(in srgb, var(--dcx-copper) 55%, transparent);
+              --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper) 12%, transparent);
+            }
+          }
+          #root > div > div.z-20 {
+            box-shadow: inset 0 -2px 0 0 var(--dcx-copper-line) !important;
+          }
+          #root .grid > div {
+            border-top: 2px solid var(--dcx-copper-line) !important;
+          }
+          #root .absolute.top-4, #root .bg-opacity-50 {
+            border: 1px solid var(--dcx-copper-line) !important;
+          }
+          button.rounded-lg:hover, button.rounded-xl:hover, button.rounded-2xl:hover {
+            border-color: var(--dcx-copper-ink) !important;
+          }
+          DCX_COPPER
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add devcenterx-theme.css
+          git diff --cached --quiet || git commit -m "Añadir acentos de cobre a marcos, reglas e insignias"
+          git push
