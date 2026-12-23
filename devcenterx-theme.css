@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* DevCenterX visual system: red accent, automatic light/dark, Instrument Sans. */
+:root {
+  color-scheme: light dark;
+  --dcx-bg: #eef1f4;
+  --dcx-surface: #fbfcfe;
+  --dcx-text: #16212e;
+  --dcx-muted: #4a5767;
+  --dcx-accent: #b3261e;
+  --dcx-accent-hover: #8f1c16;
+  --dcx-on-accent: #ffffff;
+  --dcx-line: #d5dce4;
+  --dcx-soft: #e5e9ee;
+  --dcx-copper: #c99578;
+  --dcx-copper-deep: #8a5a3e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dcx-bg: #0a0f16;
+    --dcx-surface: #111823;
+    --dcx-text: #e9eef5;
+    --dcx-muted: #9aa6b6;
+    --dcx-accent: #ff6257;
+    --dcx-accent-hover: #ff7b70;
+    --dcx-on-accent: #0a0f16;
+    --dcx-line: #273140;
+    --dcx-soft: #192331;
+  }
+}
+
+html, body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: clip !important;
+  background-color: var(--dcx-bg) !important;
+  color: var(--dcx-text) !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+body * { font-family: 'Instrument Sans', system-ui, sans-serif !important; }
+#root { min-height: 100vh; }
+#root > div { background-image: none !important; }
+/* Default game backdrop follows the system appearance; gameplay color effects still apply */
+#root > div[style*="rgb(31, 41, 55)"], #root > div[style*="#1f2937"] {
+  background-color: var(--dcx-bg) !important;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--dcx-text) !important; }
+p, small, label { color: var(--dcx-muted); }
+button { font-weight: 600 !important; }
+
+/* Top chrome: keep the game visible and use calm surfaces */
+#root > div > div.z-20,
+#root > div > div.fixed {
+  background-color: color-mix(in srgb, var(--dcx-surface) 88%, transparent) !important;
+  border: 1px solid var(--dcx-line) !important;
+  color: var(--dcx-text) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+#root > div > div.z-20 span,
+#root > div > div.z-20 div { color: var(--dcx-text) !important; }
+
+/* Tailwind utility remap for chrome */
+.bg-black, .bg-gray-900, .bg-gray-800, .bg-gray-700, .bg-slate-900, .bg-slate-800 {
+  background-color: var(--dcx-surface) !important;
+  color: var(--dcx-text) !important;
+}
+.bg-yellow-500, .bg-yellow-600, .bg-amber-500, .from-purple-400, .to-pink-400 {
+  background-color: var(--dcx-accent) !important;
+  background-image: none !important;
+  color: var(--dcx-on-accent) !important;
+}
+.bg-yellow-100 { background-color: var(--dcx-soft) !important; color: var(--dcx-text) !important; }
+.text-yellow-400, .text-yellow-500, .text-red-500, .text-red-600 { color: var(--dcx-accent) !important; }
+.text-white, .text-gray-300, .text-gray-400, .text-gray-500 { color: var(--dcx-text) !important; }
+.text-gray-400, .text-gray-500 { color: var(--dcx-muted) !important; }
+.border-gray-600, .border-purple-600, .border-yellow-400 { border-color: var(--dcx-line) !important; }
+.hover\:bg-yellow-600:hover, .hover\:text-red-600:hover { background-color: var(--dcx-accent-hover) !important; color: var(--dcx-on-accent) !important; }
+.hover\:bg-yellow-600:hover { border-color: var(--dcx-accent-hover) !important; }
+
+/* Buttons inside panels */
+button.rounded-lg, button.rounded-xl, button.rounded-2xl {
+  border: 1px solid var(--dcx-line) !important;
+  box-shadow: none !important;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease !important;
+}
+button.rounded-lg:hover, button.rounded-xl:hover { transform: translateY(-1px); }
+
+/* Achievement cards */
+#root .grid > div {
+  background-image: none !important;
+  border-color: var(--dcx-line) !important;
+  box-shadow: none !important;
+}
+
+/* Game surface: the button stays a large, centered icon control */
+#root button[style*="border-radius"] {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--dcx-accent) 35%, transparent) !important;
+  transition: transform 180ms ease, box-shadow 180ms ease !important;
+}
+#root button[style*="border-radius"]:hover { transform: scale(1.04); }
+#root button[style*="border-radius"]:active { transform: scale(0.96); }
+
+/* Motion: calm interface, game effects stay functional */
+.animate-bounce, .animate-pulse, .animate-ping, .animate-spin {
+  animation-duration: 700ms !important;
+  animation-iteration-count: 1 !important;
+}
+.transition-all, .transition { transition-duration: 180ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--dcx-accent) !important;
+  outline-offset: 2px;
+}
+.brand-frame, .logo-frame, [data-brand-frame] {
+  border-color: var(--dcx-copper) !important;
+  box-shadow: 0 0 0 1px var(--dcx-copper-deep) !important;
+}
+@media (max-width: 640px) {
+  h1, h2, h3, p, li, span, strong, div { overflow-wrap: anywhere; }
+  #root > div > div.z-20 { max-width: calc(100vw - 16px); }
+}
+img, svg, canvas, video { max-width: 100%; }
