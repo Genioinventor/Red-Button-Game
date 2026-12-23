@@ -132,3 +132,29 @@ button.rounded-lg:hover, button.rounded-xl:hover { transform: translateY(-1px); 
   #root > div > div.z-20 { max-width: calc(100vw - 16px); }
 }
 img, svg, canvas, video { max-width: 100%; }
+
+/* Copper details: chrome rules, badges and achievement cards. Red stays the main action color. */
+:root {
+  --dcx-copper-ink: var(--dcx-copper-deep);
+  --dcx-copper-line: color-mix(in srgb, var(--dcx-copper-deep) 58%, transparent);
+  --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper-deep) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dcx-copper-ink: var(--dcx-copper);
+    --dcx-copper-line: color-mix(in srgb, var(--dcx-copper) 55%, transparent);
+    --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper) 12%, transparent);
+  }
+}
+#root > div > div.z-20 {
+  box-shadow: inset 0 -2px 0 0 var(--dcx-copper-line) !important;
+}
+#root .grid > div {
+  border-top: 2px solid var(--dcx-copper-line) !important;
+}
+#root .absolute.top-4, #root .bg-opacity-50 {
+  border: 1px solid var(--dcx-copper-line) !important;
+}
+button.rounded-lg:hover, button.rounded-xl:hover, button.rounded-2xl:hover {
+  border-color: var(--dcx-copper-ink) !important;
+}
