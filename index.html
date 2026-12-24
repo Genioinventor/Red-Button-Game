@@ -11,7 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="theme-color" content="#0a0f16" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
-    <link rel="stylesheet" href="devcenterx-theme.css">
+    <link rel="stylesheet" href="devcenterx-theme.css?v=9">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
         const RedButtonApp = () => {
             const [buttons, setButtons] = useState([{ id: 1, x: 50, y: 50, size: 80 }]);
             const [confetti, setConfetti] = useState([]);
-            const [backgroundColor, setBackgroundColor] = useState('#1f2937');
+            const [backgroundColor, setBackgroundColor] = useState('#192331');
             const [shake, setShake] = useState(false);
             const [ripples, setRipples] = useState([]);
             const [clickCount, setClickCount] = useState(0);
@@ -371,7 +371,7 @@
 
             useEffect(() => {
                 if (disco) {
-                    const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+                    const colors = ['#b3261e', '#1f66a8', '#1f66a8', '#8a5a3e', '#1f66a8', '#1f66a8'];
                     let colorIndex = 0;
                     const interval = setInterval(() => {
                         setBackgroundColor(colors[colorIndex]);
@@ -402,7 +402,7 @@
                         id: Math.random(),
                         x: x + Math.random() * 200 - 100,
                         y: y + Math.random() * 200 - 100,
-                        color: ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#6c5ce7'][Math.floor(Math.random() * 6)],
+                        color: ['#ff7b70', '#6db8ff', '#1f66a8', '#c99578', '#c99578', '#6db8ff'][Math.floor(Math.random() * 6)],
                         delay: Math.random() * 1
                     });
                 }
@@ -417,7 +417,7 @@
                         id: Math.random(),
                         x: x + Math.cos(angle) * 150,
                         y: y + Math.sin(angle) * 150,
-                        color: ['#ff1744', '#ff9100', '#ffeb3b', '#4caf50', '#2196f3', '#9c27b0'][Math.floor(Math.random() * 6)],
+                        color: ['#b3261e', '#8a5a3e', '#c99578', '#1f66a8', '#1f66a8', '#1f66a8'][Math.floor(Math.random() * 6)],
                         delay: Math.random() * 0.5
                     });
                 }
@@ -531,8 +531,8 @@
                             break;
 
                         case 'changeColor':
-                            const colors = ['#1f2937', '#7c3aed', '#059669', '#dc2626', '#ea580c',
-                                '#0891b2', '#be185d'];
+                            const colors = ['#192331', '#6db8ff', '#1f66a8', '#b3261e', '#b3261e',
+                                '#1f66a8', '#b3261e'];
                             setBackgroundColor(colors[Math.floor(Math.random() * colors.length)]);
                             setColorChanges(prev => prev + 1);
                             break;
@@ -575,15 +575,15 @@
 
                         case 'rainbow':
                             let colorIndex = 0;
-                            const rainbowColors = ['#ff0000', '#ff8000', '#ffff00', '#00ff00',
-                                '#0080ff', '#8000ff'];
+                            const rainbowColors = ['#b3261e', '#8a5a3e', '#8a5a3e', '#1f66a8',
+                                '#1f66a8', '#1f66a8'];
                             const interval = setInterval(() => {
                                 setBackgroundColor(rainbowColors[colorIndex]);
                                 colorIndex = (colorIndex + 1) % rainbowColors.length;
                             }, 200);
                             setTimeout(() => {
                                 clearInterval(interval);
-                                setBackgroundColor('#1f2937');
+                                setBackgroundColor('#192331');
                             }, 3000);
                             break;
 
@@ -609,7 +609,7 @@
                         case 'lightning':
                             setLightning(true);
                             setBackgroundColor('#ffffff');
-                            setTimeout(() => setBackgroundColor('#1f2937'), 200);
+                            setTimeout(() => setBackgroundColor('#192331'), 200);
                             break;
 
                         case 'gravity':
@@ -620,13 +620,13 @@
                         case 'matrix':
                             createMatrix();
                             setBackgroundColor('#000000');
-                            setTimeout(() => setBackgroundColor('#1f2937'), 5000);
+                            setTimeout(() => setBackgroundColor('#192331'), 5000);
                             break;
 
                         case 'snow':
                             createSnow();
-                            setBackgroundColor('#87ceeb');
-                            setTimeout(() => setBackgroundColor('#1f2937'), 10000);
+                            setBackgroundColor('#6db8ff');
+                            setTimeout(() => setBackgroundColor('#192331'), 10000);
                             break;
 
                         case 'hearts':
@@ -684,7 +684,7 @@
 
                         case 'portal':
                             unlockAchievement('portal');
-                            setBackgroundColor('#4a0e4e');
+                            setBackgroundColor('#174f84');
                             setButtons(prev => prev.map(btn =>
                                 btn.id === buttonId
                                     ? { ...btn, portal: true }
@@ -694,7 +694,7 @@
                                 setButtons(prev => prev.map(btn => ({
                                     ...btn, portal: false
                                 })));
-                                setBackgroundColor('#1f2937');
+                                setBackgroundColor('#192331');
                             }, 2000);
                             break;
 
@@ -707,7 +707,7 @@
                             ));
                             setTimeout(() => {
                                 setButtons(prev => prev.map(btn => ({ ...btn, neon: false })));
-                                setBackgroundColor('#1f2937');
+                                setBackgroundColor('#192331');
                             }, 3000);
                             break;
 
@@ -877,7 +877,7 @@
                         top: `${button.y}%`,
                         width: `${button.size}px`,
                         height: `${button.size}px`,
-                        boxShadow: button.neon ? '0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000' : undefined
+                        boxShadow: button.neon ? '0 0 20px #b3261e, 0 0 40px #b3261e, 0 0 60px #b3261e' : undefined
                     }}
                                                                 >
                     <span
